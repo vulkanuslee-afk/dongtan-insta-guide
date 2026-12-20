@@ -32,15 +32,15 @@ export function Tab4Ads({ onCopied }) {
       <section className="rounded-2xl border border-[#EAE2D9] bg-white p-5 shadow-[0_2px_12px_rgba(34,34,34,0.03)]">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF1F0] px-3 py-1 text-xs font-bold text-[#C85A53]">
           <Megaphone className="h-3.5 w-3.5" />
-          안산 제외 · 동탄 집중 광고
+          3단계 · 안산 제외 · 동탄 집중 광고
         </span>
         <h2 className="mt-2.5 text-xl font-bold text-[#222222]">
-          영상 광고로 동탄 팔로워 키우기
+          종이 전단지 대신 “동탄 영상 광고” 돌리기
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-[#5C554F]">
-          팔로워가 0명이어도 괜찮아요. 잘 찍은 10~15초 릴스에 하루 커피 한 잔 값(5천~1만 원)만
-          실어 주면 <strong>안산은 쏙 빼고 동탄 30~55세 여성분께만</strong> 우리 매장 영상을
-          보여드릴 수 있습니다.
+          단골(팔로워)이 0명이어도 괜찮아요! 인스타 광고는 <strong>동탄 동네에만 뿌리는 스마트폰 전단지</strong>라고
+          생각하시면 됩니다. 하루 5천~1만 원으로 <strong>안산은 쏙 빼고 동탄 30~55세 여성분께만</strong>{' '}
+          우리 옷 영상을 보여드릴 수 있어요.
         </p>
       </section>
 

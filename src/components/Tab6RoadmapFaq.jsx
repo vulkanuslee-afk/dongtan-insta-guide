@@ -23,7 +23,7 @@ export function Tab6RoadmapFaq({ checkedItems, onToggleItem, onResetRoadmap }) {
       <section className="rounded-2xl border border-[#EAE2D9] bg-white p-5 shadow-[0_2px_12px_rgba(34,34,34,0.03)]">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF3ED] px-3 py-1 text-xs font-bold text-[#4A7C59]">
           <CheckSquare className="h-3.5 w-3.5" />
-          4주 실행 로드맵
+          5단계 · 4주 실행 &amp; 생초보 Q&amp;A
         </span>
         <h2 className="mt-2.5 text-xl font-bold text-[#222222]">
           4주 실행 체크리스트 &amp; 사장님 Q&amp;A

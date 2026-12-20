@@ -1,4 +1,11 @@
-import { ShieldAlert, Check, RotateCcw, AlertTriangle, Lightbulb } from 'lucide-react';
+import {
+  ShieldAlert,
+  Check,
+  RotateCcw,
+  AlertTriangle,
+  Lightbulb,
+  ChevronRight,
+} from 'lucide-react';
 import {
   PRIVACY_RULES,
   ACCOUNT_STEPS,
@@ -16,21 +23,21 @@ export function Tab1Account({ checkedSteps, onToggleStep, onResetSteps, onCopied
       <section className="rounded-2xl border border-[#EAE2D9] bg-white p-5 shadow-[0_2px_12px_rgba(34,34,34,0.03)]">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF1F0] px-3 py-1 text-xs font-bold text-[#C85A53]">
           <ShieldAlert className="h-3.5 w-3.5" />
-          기존 안산 손님 비공개 개설
+          1단계 · 안산 손님 비공개 가입
         </span>
         <h2 className="mt-2.5 text-xl font-bold text-[#222222]">
-          안 들키는 새 계정 개설 6단계
+          안 들키는 새 계정 개설 (7단계 따라하기)
         </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-[#5C554F]">
-          인스타그램은 전화번호나 연락처만 연결돼도 지인에게 새 계정을 자동으로 추천합니다.
-          아래 6단계를 순서대로 체크하면서 따라 하시면 기존 안산 손님과 깔끔하게 분리할 수 있어요.
+          인스타그램 앱 설치부터 가입·간판(프로필) 꾸미기까지 <strong>누르는 버튼 순서 그대로</strong>{' '}
+          적어 두었습니다. 하나 끝낼 때마다 왼쪽 네모칸을 눌러 체크해 보세요!
         </p>
 
         {/* 진행률 바 */}
         <div className="mt-4 rounded-xl bg-[#FAF8F5] p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-bold text-[#222222]">
-              개설 체크 진행률{' '}
+              가입 체크 진행률{' '}
               <span className={percent === 100 ? 'text-[#4A7C59]' : 'text-[#B87D64]'}>
                 {completedCount} / {ACCOUNT_STEPS.length}단계 ({percent}%)
               </span>
@@ -56,7 +63,7 @@ export function Tab1Account({ checkedSteps, onToggleStep, onResetSteps, onCopied
           </div>
           {percent === 100 && (
             <p className="mt-2 text-sm font-semibold text-[#4A7C59]">
-              🎉 축하드려요! 안산 손님과 분리된 동탄 전용 새 계정 세팅을 모두 마치셨습니다.
+              🎉 고생하셨어요! 안산 손님과 완벽히 분리된 동탄 새 계정 세팅을 모두 마치셨습니다.
             </p>
           )}
         </div>
@@ -66,25 +73,22 @@ export function Tab1Account({ checkedSteps, onToggleStep, onResetSteps, onCopied
       <section className="rounded-2xl border-2 border-[#F0CBC8] bg-[#FDF5F4] p-5">
         <div className="flex items-center gap-2 text-[#C85A53]">
           <AlertTriangle className="h-5 w-5 shrink-0" />
-          <h3 className="text-base font-bold">가입 전 꼭 기억할 3가지 절대 수칙</h3>
+          <h3 className="text-base font-bold">가입 전 꼭 기억할 3가지 절대 금지</h3>
         </div>
         <div className="mt-3.5 grid gap-3 sm:grid-cols-3">
-          {PRIVACY_RULES.map((rule, idx) => (
+          {PRIVACY_RULES.map((rule) => (
             <div
               key={rule.title}
               className="rounded-xl border border-[#F3D7D5] bg-white p-3.5"
             >
-              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#C85A53] text-xs font-bold text-white">
-                {idx + 1}
-              </span>
-              <h4 className="mt-2 text-sm font-bold text-[#222222]">{rule.title}</h4>
-              <p className="mt-1 text-xs leading-relaxed text-[#5C554F]">{rule.desc}</p>
+              <h4 className="text-sm font-bold text-[#C85A53]">{rule.title}</h4>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5C554F]">{rule.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* 6단계 스텝 카드 */}
+      {/* 7단계 스텝 카드 */}
       <section className="space-y-4">
         {ACCOUNT_STEPS.map((step) => {
           const isChecked = !!checkedSteps[step.id];
@@ -138,12 +142,35 @@ export function Tab1Account({ checkedSteps, onToggleStep, onResetSteps, onCopied
                   <h3
                     onClick={() => onToggleStep(step.id)}
                     className={`mt-1.5 cursor-pointer text-lg font-bold ${
-                      isChecked ? 'text-[#4A7C59] line-through decoration-[#4A7C59]/50' : 'text-[#222222]'
+                      isChecked
+                        ? 'text-[#4A7C59] line-through decoration-[#4A7C59]/50'
+                        : 'text-[#222222]'
                     }`}
                   >
                     {step.title}
                   </h3>
                   <p className="mt-1 text-sm font-medium text-[#5C554F]">{step.summary}</p>
+
+                  {/* 누르는 버튼 순서 시각화 */}
+                  {step.tapPath && step.tapPath.length > 0 && (
+                    <div className="mt-3 rounded-xl bg-[#F8F4EF] p-3">
+                      <p className="mb-1.5 text-[11px] font-bold text-[#9A634C]">
+                        👆 화면에서 누르는 순서
+                      </p>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {step.tapPath.map((label, idx) => (
+                          <span key={idx} className="inline-flex items-center gap-1">
+                            <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-bold text-[#222222] ring-1 ring-[#E4D9CE]">
+                              {label}
+                            </span>
+                            {idx < step.tapPath.length - 1 && (
+                              <ChevronRight className="h-3.5 w-3.5 text-[#B87D64]" />
+                            )}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
 
                   <ul className="mt-3.5 space-y-2 border-t border-[#F1EAE2] pt-3.5">
                     {step.details.map((line, i) => (
@@ -177,11 +204,11 @@ export function Tab1Account({ checkedSteps, onToggleStep, onResetSteps, onCopied
         })}
       </section>
 
-      {/* 5단계 프로필 소개글 바로 복사 카드 */}
+      {/* 6단계 프로필 소개글 바로 복사 카드 */}
       <CopyCard
-        badge="5단계 바로 복사"
-        title="동탄 새 매장 프로필 소개글 공식"
-        tip="괄호 안의 내용만 동탄 새 매장 정보로 고쳐서 프로필 [소개] 칸에 붙여넣어 주세요."
+        badge="6단계 바로 복사"
+        title="동탄 새 매장 간판(프로필) 소개글 공식"
+        tip="복사하기 누른 뒤 인스타 [프로필 편집 → 소개] 칸을 꾹 눌러 붙여넣고, 괄호 안만 고치세요."
         text={PROFILE_BIO_TEMPLATE}
         onCopied={onCopied}
       />

@@ -8,10 +8,10 @@ export function Header({ tabs, activeTab, onSelectTab, largeText, onToggleLargeT
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-[#B87D64]">
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>동탄 3050 여성복 사장님 전용</span>
+              <span>왕초보 사장님 스텝 바이 스텝</span>
             </div>
             <h1 className="text-[1.05rem] leading-snug font-bold tracking-tight text-[#222222] sm:text-xl">
-              동탄 인스타 개설·광고 가이드
+              동탄 인스타 처음부터 따라하기
             </h1>
           </div>
 
